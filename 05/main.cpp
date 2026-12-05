@@ -7,6 +7,10 @@
 #include <fstream>
 #include <iostream>
 #include <ranges>
+#include <vector>
+
+#include "instructions/Factory.h"
+#include "instructions/Instruction.h"
 
 
 int main(int ac, char **av) {
@@ -20,7 +24,15 @@ int main(int ac, char **av) {
     }
     std::string allPossibleInstructions;
     std::getline(file, allPossibleInstructions);
-    auto instructions = std::views::split(allPossibleInstructions, ' ');
+    auto commandStringVector = allPossibleInstructions
+             | std::views::split(' ')
+             | std::ranges::to<std::vector<std::string>>();
+    auto instructions = std::vector<Instruction *>();
+
+    for (const auto& command: commandStringVector ) {
+        instructions.push_back(InstructionFactory::FromString(std::string(command)));
+    }
+
 
     std::cout << allPossibleNumberSum << std::endl;
     file.close();
