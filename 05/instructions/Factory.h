@@ -15,23 +15,27 @@
 class InstructionFactory {
     public:
     static Instruction *FromString(std::string button) {
+        Instruction *instruction;
         if (button.length() == 3) {
-            return new Append(std::stoi(&(button[1])));
+            instruction = new Append(std::stoi(&(button[1])));
         }
-        if (button[1] == '*')
-                return new Multiply(std::stoi(&(button[2])));
-        if (button[1] == '/')
-            return new Divide(std::stoi(&(button[2])));
+        else if (button[1] == '*')
+            instruction = new Multiply(std::stoi(&(button[2])));
+        else if (button[1] == '/')
+            instruction = new Divide(std::stoi(&(button[2])));
 
-        if (button == "[oct]") {
-            return new Octal();
-        }
-
-        if (button == "[bksp]") {
-            return new Backspace();
+        else if (button == "[oct]") {
+            instruction = new Octal();
         }
 
-        return new Replace(std::stoi(&(button[1])), std::stoi(&(button[4])));
+        else if (button == "[bksp]") {
+            instruction = new Backspace();
+        }
+        else {
+            instruction = new Replace(std::stoi(&(button[1])), std::stoi(&(button[4])));
+        }
+        instruction->setButton(button);
+        return instruction;
     }
 };
 
