@@ -10,9 +10,11 @@
 #include <string>
 #include <filesystem>
 
+int mapWidth = 0;
+
 bool isATree(std::vector<std::string> map, int X, int Y, std::set<std::string> const &widthCoordinatePairs, int vectorX, int vectorY, std::string currentPosition) {
 
-    return !(widthCoordinatePairs.contains(std::to_string(X) + ":" + std::to_string(Y) + ":" + std::to_string(vectorX) + ":" + std::to_string(vectorY) + ":" + currentPosition)) && X >= 0 && Y >= 0 && map[Y][X] == '#';
+    return !(widthCoordinatePairs.contains(std::to_string(X) + ":" + std::to_string(Y) + ":" + std::to_string(vectorX) + ":" + std::to_string(vectorY) + ":" + currentPosition)) && X >= 0 && Y >= 0 && X < mapWidth && Y < mapWidth && map[Y][X] == '#';
 }
 
 int main(int ac, char **av) {
@@ -24,7 +26,6 @@ int main(int ac, char **av) {
         std::cout << "Could not open file " << filePath << std::endl;
         exit(-1);
     }
-    int mapWidth;
     std::vector<std::string> map = std::vector<std::string>();
     std::string line;
     while (std::getline(file, line)) {
