@@ -16,7 +16,9 @@ set(INSTRUCTION_HEADERS
         instructions/Factory.h)
 
 add_executable(aoc_05 main.cpp ${INSTRUCTION_HEADERS})
+add_executable(aoc_05_02 main_02.cpp ${INSTRUCTION_HEADERS})
 target_compile_definitions(aoc_05 PRIVATE INPUT_PATH="${CMAKE_CURRENT_SOURCE_DIR}/input")
+target_compile_definitions(aoc_05_02 PRIVATE INPUT_PATH="${CMAKE_CURRENT_SOURCE_DIR}/input")
 
 # --- Tests (GoogleTest) ---
 include(FetchContent)

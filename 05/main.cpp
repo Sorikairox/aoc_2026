@@ -13,24 +13,24 @@
 #include "instructions/Factory.h"
 #include "instructions/Instruction.h"
 
+// 01
+const int MAX_DEPTH = 2;
+
 std::set<int> runInstructionsTree(std::vector<Instruction *> instructions, int instructionToRunIndex, int depth = 0, int currentNumber = 0, std::string instructionTree = "") {
     Instruction *currentInstruction = instructions.at(instructionToRunIndex);
-    instructions.erase(instructions.begin() + instructionToRunIndex);
     int currentInstructionResult = currentInstruction->execute(currentNumber);
 
     instructionTree += currentInstruction->button;
-    if (instructions.empty() || depth == 0) {
-        if (currentInstructionResult != 0) {
-            std::cout << instructionTree << ":" << currentInstructionResult << std::endl;
-        }
+    if (depth == MAX_DEPTH) {
+        std::cout << instructionTree << currentInstructionResult << std::endl;
         return std::set{currentInstructionResult};
     }
 
-    auto allPotentialNextInstructionResult = std::set<int>();
+
+    auto allPotentialNextInstructionResult = std::set<int>{currentInstructionResult};
     for (int instructionIndex = 0; instructionIndex < instructions.size(); instructionIndex++) {
-        for (int potentialDepth = 0; potentialDepth < instructions.size(); potentialDepth++) {
-            allPotentialNextInstructionResult.merge(runInstructionsTree(instructions, instructionIndex, potentialDepth, currentInstructionResult, instructionTree ));
-        }
+        int localDepth = depth + 1;
+        allPotentialNextInstructionResult.merge(runInstructionsTree(instructions, instructionIndex, localDepth, currentInstructionResult, instructionTree ));
     }
 
     return allPotentialNextInstructionResult;
@@ -58,24 +58,10 @@ int main(int ac, char **av) {
 
     auto allPossibleNumberSet = std::set<int>();
     for (int instructionIndex = 0; instructionIndex < instructions.size(); instructionIndex++) {
-        for (int potentialDepth = 0; potentialDepth < instructions.size(); potentialDepth++) {
-            if (potentialDepth == 0 &&
-                (instructions.at(instructionIndex)->button == "[oct]"
-                ||
-                instructions.at(instructionIndex)->button == "[bksp]"
-                ||
-                instructions.at(instructionIndex)->button.contains("->")
-                ||
-                instructions.at(instructionIndex)->button.contains("/")
-                ||
-instructions.at(instructionIndex)->button.contains("*")
-             )) {
-                break;
-            }
-            allPossibleNumberSet.merge(runInstructionsTree(instructions, instructionIndex, potentialDepth));
-        }
+            allPossibleNumberSet.merge(runInstructionsTree(instructions, instructionIndex, 0));
     }
     for (int result: allPossibleNumberSet) {
+        // std::cout << result << std::endl;
         allPossibleNumberSum += result;
     }
     std::cout << allPossibleNumberSum << std::endl;
